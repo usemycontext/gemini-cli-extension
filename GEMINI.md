@@ -63,5 +63,5 @@ mapping, delete `.umc`.
 
 This scopes the user's CONTEXT per folder, that is, which UseMyContext profile you read. It does not
 change their Google account, their Gemini CLI login, their billing, or which model runs. One tool,
-`suggest_update`, can write, and it files a pending suggestion the user reviews and approves in the web app (the user's own setup answers save straight to their profile). Nothing here can edit their files, and every access leaves a record in
+`suggest_update`, can write, and it files a pending suggestion the user reviews and approves in the web app, or in the chat while the profile is still empty (the user's own setup answers save straight to their profile). Nothing here can edit their files, and every access leaves a record in
 their audit trail.

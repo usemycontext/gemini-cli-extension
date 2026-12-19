@@ -1,6 +1,6 @@
 {
   "name": "usemycontext",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "mcpServers": {
     "usemycontext": {
       "httpUrl": "https://mcp.usemycontext.ai/mcp"

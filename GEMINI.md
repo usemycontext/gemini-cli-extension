@@ -1,8 +1,8 @@
 # UseMyContext
 
 UseMyContext (usemycontext.ai) hosts the user's personal context and serves it to Gemini CLI over MCP:
-a compiled profile, the files they uploaded, and contexts other people shared with them. This extension
-registers the UseMyContext MCP server, so once the user signs in you can read their profile, list and
+a compiled context, the files they uploaded, and contexts other people shared with them. This extension
+registers the UseMyContext MCP server, so once the user signs in you can read their context, list and
 open their files, and answer from their documents. Everything is read-only against their files and
 audited.
 
@@ -21,7 +21,7 @@ their documents, and `query_table` for exact counts, sums, filters, or group-bys
 When a conversation has surfaced something new and durable about the user and is wrapping up (the user
 says thanks, goodbye, or that's all, or the task completes), offer to save it with `suggest_update`
 before the context is lost. A save is a PENDING suggestion the user reviews and accepts on their
-Profile page at usemycontext.ai, and nothing is ever written to their files.
+Context page at usemycontext.ai, and nothing is ever written to their files.
 
 ## Folder mapping
 
@@ -53,7 +53,7 @@ Apply this on every session:
   project. The server verifies the id is one of the user's own projects before scoping the read.
 - This applies when the UseMyContext connection is account-wide. A single-project connection is already
   scoped to one project and ignores the argument.
-- With no `.umc` marker, tool calls read the account's active profile. Do not guess a `projectId`.
+- With no `.umc` marker, tool calls read the account's active context. Do not guess a `projectId`.
 
 To create or change a mapping, ask the user which project this folder should use, get that project's
 `projectId` from usemycontext.ai (do not guess it), and write `.umc` in the workspace root. To remove a
@@ -61,7 +61,7 @@ mapping, delete `.umc`.
 
 ## The boundary, stated plainly
 
-This scopes the user's CONTEXT per folder, that is, which UseMyContext profile you read. It does not
+This scopes the user's CONTEXT per folder, that is, which UseMyContext context you read. It does not
 change their Google account, their Gemini CLI login, their billing, or which model runs. One tool,
-`suggest_update`, can write, and it files a pending suggestion the user reviews and approves in the web app, or in the chat while the profile is still empty (the user's own setup answers save straight to their profile). Nothing here can edit their files, and every access leaves a record in
+`suggest_update`, can write, and it files a pending suggestion the user reviews and approves in the web app, or in the chat while the context is still empty (the user's own setup answers save straight to their context). Nothing here can edit their files, and every access leaves a record in
 their audit trail.

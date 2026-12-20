@@ -4,7 +4,7 @@ Machine-first notes for coding agents. Human docs: README.md.
 
 ## What this is
 
-UseMyContext (usemycontext.ai) is the AI Context Manager you own: a user-owned profile, uploaded
+UseMyContext (usemycontext.ai) is the AI Context Manager you own: a user-owned context, uploaded
 files and calendar, served to any MCP client from the remote server `https://mcp.usemycontext.ai/mcp`
 (Streamable HTTP, OAuth 2.1 with RFC 7591 dynamic client registration). This repo IS the Gemini CLI
 extension: `gemini-extension.json` sits at the repo root.
@@ -52,7 +52,7 @@ account, send them to https://usemycontext.ai first.
 ## Demo account for testing
 
 **Try it in 30 seconds - no signup.** Sign in as `demo@usemycontext.ai` with code `424242`
-(fixed - no email access needed). A shared, read-only demo account with a full profile, files, and a
+(fixed - no email access needed). A shared, read-only demo account with a filled-in context, files, and a
 shared context. Docs: https://usemycontext.ai/docs
 
 ## Folder mapping (.umc)
@@ -73,7 +73,7 @@ OpenCode plugins, there is no hook or plugin here to enforce it. Treat a `.umc` 
 a repository you did not write with the same caution as any other file in it.
 
 `projectId` (required) scopes the reads; `handle` (optional) is a readable label. Both are shown in the
-web app on the project's page. No `.umc` means the folder reads the account's active profile.
+web app on the project's page. No `.umc` means the folder reads the account's active context.
 
 The Gemini CLI exposes no plugin hook we can use to read the marker from a script, so the marker is
 honoured by the instruction in `GEMINI.md` (the manifest's `contextFileName`), which is loaded into every
@@ -84,7 +84,7 @@ session.
 - The MCP tools are all read-only against the user's files (`search` and `fetch` are thin aliases of
   `search_files` and `get_file`, added for ChatGPT deep-research compatibility).
 - One tool, `suggest_update`, can write: it files a pending suggestion that the user reviews and
-  approves in the web app. Only the user's own setup answers save straight to the profile; nothing the AI does ever touches their files.
+  approves in the web app (while the context is still empty, the user can also say yes to it in the chat). Only the user's own setup answers save straight to the context without a yes; nothing the AI does ever touches their files.
 - WHEN to reach for `suggest_update`: when a conversation has surfaced something new and durable about
   the user and is wrapping up (the user says thanks, goodbye, or that's all, or the task completes),
   offer to save it before the context is lost. The server advertises this trigger in its own tool
